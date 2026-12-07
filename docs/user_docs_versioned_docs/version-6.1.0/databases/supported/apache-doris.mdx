@@ -178,3 +178,7 @@ ignored. Superset returns NULL when a group contains fewer than two non-NULL
 values; Table charts display this as N/A. This guard also covers Doris versions
 that return zero for a single valid value. The expressions have been validated
 with Doris 4.1.3-rc02 and pydoris 1.2.0.
+
+Both `doris://` and `pydoris://` connections use the Doris SQL dialect when
+formatting queries, preserving the distinction between sample and population
+statistics in View query and SQL Lab.
