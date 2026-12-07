@@ -169,3 +169,12 @@ trusted CA with the driver's `ssl_ca` URI option or a native `ssl` dictionary in
 `connect_args`. Editing a URI with `ssl_mode=REQUIRED` keeps the SSL toggle enabled
 and upgrades it to `VERIFY_CA` when saved. An explicit `VERIFY_IDENTITY` mode is
 preserved, including hostname verification, along with other URI query options.
+
+## Sample statistics
+
+For numeric columns, the Simple metric editor supports **Sample Standard
+Deviation** (`STDDEV_SAMP`) and **Sample Variance** (`VAR_SAMP`). NULL inputs are
+ignored. Superset returns NULL when a group contains fewer than two non-NULL
+values; Table charts display this as N/A. This guard also covers Doris versions
+that return zero for a single valid value. The expressions have been validated
+with Doris 4.1.3-rc02 and pydoris 1.2.0.
