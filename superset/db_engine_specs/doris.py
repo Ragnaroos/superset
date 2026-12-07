@@ -160,6 +160,10 @@ class DorisEngineSpec(MySQLEngineSpec):
 
     _time_grain_expressions = {
         **MySQLEngineSpec._time_grain_expressions,
+        TimeGrain.FIVE_MINUTES: "MINUTE_FLOOR({col}, 5)",
+        TimeGrain.TEN_MINUTES: "MINUTE_FLOOR({col}, 10)",
+        TimeGrain.FIFTEEN_MINUTES: "MINUTE_FLOOR({col}, 15)",
+        TimeGrain.THIRTY_MINUTES: "MINUTE_FLOOR({col}, 30)",
         # Doris rejects MySQL's ``+ INTERVAL n QUARTER``
         TimeGrain.QUARTER: "MAKEDATE(YEAR({col}), 1) "
         "+ INTERVAL (QUARTER({col}) - 1) * 3 MONTH",
